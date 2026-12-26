@@ -1,49 +1,31 @@
-# 🛍️ Customer Churn Prediction & Retention Engine
+﻿# Customer Churn Prediction Engine
 
-<div align="center">
+A Streamlit app that estimates whether a telecom customer is likely to leave, with suggested retention actions.
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Scikit-Learn](https://img.shields.io/badge/Scikit_Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+## How it works
+1. Clean the customer data and add an average monthly spend feature
+2. Scale numeric columns and one-hot encode categorical columns
+3. Train a class-balanced Random Forest on an 80/20 stratified split
 
-An end-to-end Machine Learning web application designed to evaluate subscription and retail customer churn risk in real-time, featuring robust modular data pipelines and an interactive Streamlit dashboard.
+## Results (test set, 1,409 customers)
+| Metric | Score |
+|---|---|
+| ROC-AUC | 0.818 |
+| Accuracy | 77% |
+| Churn recall | 63% |
+| Churn precision | 55% |
 
-</div>
+The model finds about 6 in 10 customers who churn. Just over half of those it flags actually churn.
 
----
+## Run locally
+Use Python 3.12.
 
-## 📌 Project Overview
-Customer churn represents one of the largest revenue leaks for subscription-based businesses. This project goes beyond a standard exploratory notebook by delivering a **production-ready machine learning system**, featuring:
-1. **Modular Data Pipelines:** Clean separation of data loading, feature engineering, and inference preprocessing using Scikit-Learn `Pipeline` and `ColumnTransformer`.
-2. **Balanced Classification:** Optimized Random Forest model tuned with class-weight balancing to maximize precision and recall on high-risk accounts.
-3. **Interactive Web Interface:** A sleek, real-time Streamlit dashboard allowing stakeholders to simulate customer metrics and instantly view churn probabilities and actionable retention strategies.
+```bash
+pip install -r requirements.txt
+python -m src.train
+streamlit run app.py
+```
 
----
-
-## 🚀 Project Architecture
-```text
-churn-prediction-engine/
-│
-├── data/
-│   └── telco_churn.csv         # Raw customer dataset
-├── src/
-│   ├── __init__.py
-│   ├── preprocessing.py        # Data cleaning and custom feature engineering transformers
-│   └── train.py                # Model training script, evaluation metrics, and joblib serialization
-├── app.py                      # Interactive Streamlit frontend web app
-├── model_pipeline.pkl          # Serialized production-ready Scikit-Learn pipeline
-└── requirements.txt            # Project Python dependencies
-📊 Model Performance & Tech Stack
-Core Language: Python
-
-Machine Learning: Scikit-Learn, Pandas, NumPy, Joblib
-
-Frontend Dashboard: Streamlit
-
-Algorithm: Random Forest Classifier (with class balancing and probability calibration)
-
-💡 Usage Preview
-Adjust customer sliders and account attributes (such as tenure, monthly charges, contract type, and payment methods) in the live dashboard to instantly predict whether a subscriber falls into a high-risk churn category and trigger automated retention offers.
-
-Built with ❤️ by Varsha
+## Next steps
+- Tune the decision threshold to catch more churners
+- Compare with Logistic Regression and XGBoost

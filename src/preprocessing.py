@@ -1,4 +1,4 @@
-import pandas as pd
+﻿import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
@@ -13,7 +13,7 @@ def load_and_preprocess_data(file_path):
         
     if 'TotalCharges' in df.columns:
         df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')
-        df['TotalCharges'].fillna(df['TotalCharges'].median(), inplace=True)
+        df['TotalCharges'] = df['TotalCharges'].fillna(df['TotalCharges'].median())
         
     if 'tenure' in df.columns and 'MonthlyCharges' in df.columns:
         df['AvgSpendPerMonth'] = df['TotalCharges'] / (df['tenure'] + 1)
